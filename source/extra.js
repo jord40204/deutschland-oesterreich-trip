@@ -79,8 +79,8 @@ async function offRun(force){if(OFF.busy)return;OFF.busy=true;let c,have,list;tr
   const net=navigator.connection;if(!force&&all>3e6&&(net?.saveData||net?.type==='cellular')){offSet('ask',true);return}
   navigator.storage?.persist?.().catch(()=>{});
   let got=0,bad=0,k=0;const quiet=all<3e6&&have['index.html'];const mark=()=>c.put('__have',new Response(JSON.stringify(have)));OFF.p=0;offSet('go',!quiet);
-  const one=async n=>{try{const r=await fetch(n,{cache:'no-cache'});if(!r.ok)throw 0;const b=await r.arrayBuffer(),h=[...new Uint8Array(await crypto.subtle.digest('SHA-256',b))].map(x=>x.toString(16).padStart(2,'0')).join('').slice(0,16);
-    if(h!==list[n][0])throw 0;await c.put(n,new Response(b,{headers:{'Content-Type':r.headers.get('Content-Type')||''}}));have[n]=h;got+=list[n][1];if(++k%10===0)await mark();OFF.p=Math.min(99,Math.floor(got/all*100));offSet('go',!quiet&&!OFF.hush)}catch(e){bad++;if(e?.name==='QuotaExceededError')OFF.full=1}};
+  const one=async(n,t=0)=>{try{const r=await fetch(n,{cache:'no-cache'});if(!r.ok)throw 0;const b=await r.arrayBuffer(),h=[...new Uint8Array(await crypto.subtle.digest('SHA-256',b))].map(x=>x.toString(16).padStart(2,'0')).join('').slice(0,16);
+    if(h!==list[n][0])throw 0;await c.put(n,new Response(b,{headers:{'Content-Type':r.headers.get('Content-Type')||''}}));have[n]=h;got+=list[n][1];if(++k%10===0)await mark();OFF.p=Math.min(99,Math.floor(got/all*100));offSet('go',!quiet&&!OFF.hush)}catch(e){if(e?.name==='QuotaExceededError')OFF.full=1;else if(t<2){await new Promise(r=>setTimeout(r,1500*(t+1)));return one(n,t+1)}bad++}};
   /* 首頁最後才存，圖沒存齊之前不換新版 */
   const q=todo.filter(n=>n!=='index.html');await Promise.all([0,1,2,3].map(async()=>{while(q.length&&!OFF.full)await one(q.shift())}));
   if(!bad&&todo.includes('index.html'))await one('index.html');await mark();offSet(OFF.full?'full':bad?'err':'ok',!quiet||(!!bad&&!have['index.html']))
