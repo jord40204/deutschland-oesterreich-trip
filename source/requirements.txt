@@ -1,0 +1,6 @@
+numpy
+pillow
+fonttools
+brotli
+shapely
+truststore
