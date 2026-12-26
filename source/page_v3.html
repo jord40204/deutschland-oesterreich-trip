@@ -117,7 +117,7 @@ table{border-collapse:collapse;width:100%;font-size:15px}td,th{padding:9px 8px;b
 .mk.dim span{font-size:13px;font-weight:500;padding:1px 6px;background:#fffffff0}.mk.dim i{background:#4c5b63}.mk.was i{background:#463c5a}.mk.was span{background:#463c5a;color:#fff}.leaflet-interactive.mk:hover{z-index:9999!important}.leaflet-interactive.mk:hover span{display:block;outline:2px solid #c90f6e}
 .mk.from i{background:#17693a}.mk.to i{background:#c90f6e}.mk.opt i{background:#9a4a00}.mk.opt.sel i{background:#c90f6e}
 .mk.town span{font-size:15px}
-.mk.l span{left:auto;right:calc(100% + 3px)}.mk.u span{left:50%;top:-29px;translate:-50% 0}.mk.dn span{left:50%;top:35px;translate:-50% 0}.mk.no span{display:none}
+.mk.l span{left:auto;right:calc(100% + 3px)}.mk.u span{left:50%;top:-29px;translate:-50% 0}.mk.dn span{left:50%;top:35px;translate:-50% 0}.mk.ur span,.mk.ul span{top:-22px}.mk.dr span,.mk.dl span{top:27px}.mk.ur span,.mk.dr span{left:calc(100% - 4px)}.mk.ul span,.mk.dl span{left:auto;right:calc(100% - 4px)}.mk.no span{display:none}
 .ctry{font-size:20px;font-weight:700;color:#3b4a3e;text-align:center;text-shadow:0 0 4px #fff,0 0 4px #fff}
 .mk.lift span{background:#463c5a;color:#fff;font-size:13px}
 .ar{color:#fff}.ar svg{width:22px;height:22px;fill:#c90f6e;stroke:#fff;stroke-width:2;display:block}
@@ -242,7 +242,18 @@ function drawArrows(){arrows.clearLayers();const z=map.getZoom();for(const g of 
 function corner(){const e=$('.mb');if(!e)return;const box=map.getContainer().getBoundingClientRect(),P0=cur.flat().map(p=>map.latLngToContainerPoint(p)).concat([...document.querySelectorAll('#map .mk:not(.dim) i')].map(i=>{const q=i.getBoundingClientRect();return{x:q.x-box.x+q.width/2,y:q.y-box.y+16}}));
  const cnt=()=>{const q=e.getBoundingClientRect(),x=q.x-box.x,y=q.y-box.y;return P0.filter(p=>p.x>x-22&&p.x<x+q.width+22&&p.y>y-22&&p.y<y+q.height+22).length};
  for(const c of ['mb','mb rt','mb nl','mb nl rt']){e.className=c;if(!cnt())return}e.className='mb nl'}
-function place(){corner();const M=[...document.querySelectorAll('#map .mk')].filter(e=>e.querySelector('span')),b=$('#map').getBoundingClientRect(),dots=[...document.querySelectorAll('#map .mk i,.rose svg,#map .leaflet-control-zoom-in,.mb .loc,.mb button,.pill:not([hidden])')].map(e=>[e.parentNode,e.getBoundingClientRect()]),done=[];
+/* 總覽圖：城市數字太近時在畫面上互相推開，只改顯示位置，不改座標 */
+function spread(){const T=[...document.querySelectorAll('#map .mk.town')];if(!T.length)return;T.forEach(e=>e.style.translate='');
+ const p=T.map(e=>{const r=e.querySelector('i').getBoundingClientRect();return{x:r.x+r.width/2,y:r.y+r.height/2,X:r.x+r.width/2,Y:r.y+r.height/2,w:r.width}});
+ for(let n=0,mv=1;mv&&n<60;n++){mv=0;for(let i=0;i<p.length;i++)for(let j=i+1;j<p.length;j++){const a=p[i],b=p[j],dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy)||1,g=(a.w+b.w)/2+2-d;if(g>.2){mv=1;const x=dx/d*g/2,y=dy/d*g/2;a.x-=x;a.y-=y;b.x+=x;b.y+=y}}}
+ T.forEach((e,i)=>e.style.translate=`${(p[i].x-p[i].X).toFixed(1)}px ${(p[i].y-p[i].Y).toFixed(1)}px`)}
+/* 總覽圖的地名：八個方向一起比較，挑整體最不會互相遮住的排法 */
+function towns(){const T=[...document.querySelectorAll('#map .mk.town')];if(!T.length)return false;const C=['','l','dn','u','ur','dr','ul','dl'],b=$('#map').getBoundingClientRect(),R=e=>e.getBoundingClientRect(),
+ hit=(p,q)=>!(p.right<=q.left+1||q.right<=p.left+1||p.bottom<=q.top+1||q.bottom<=p.top+1),I=T.map(e=>R(e.querySelector('i'))),X=[...document.querySelectorAll('.rose,#map .leaflet-control-zoom,.bgm,#map .leaflet-control-attribution')].map(R).filter(q=>q.width);
+ const O=T.map((e,i)=>C.map((c,k)=>{e.classList.remove('no',...C.slice(1));if(c)e.classList.add(c);const q=R(e.querySelector('span'));let n=k*.1;I.forEach((d,j)=>{if(j!==i&&hit(d,q))n+=10});X.forEach(d=>{if(hit(d,q))n+=10});if(q.left<b.left+2||q.right>b.right-2||q.top<b.top||q.bottom>b.bottom)n+=20;return{c,q,n}}).sort((x,y)=>x.n-y.n));
+ let best=null,min=1e9,left=20000;const go=(i,s,A)=>{if(s>=min||left--<0)return;if(i===T.length){min=s;best=[...A];return}for(const o of O[i]){let n=s+o.n;for(const a of A)if(hit(a.q,o.q))n+=10;if(n<min){A.push(o);go(i+1,n,A);A.pop()}}};go(0,0,[]);
+ T.forEach((e,i)=>{e.classList.remove(...C.slice(1));if(best[i].c)e.classList.add(best[i].c)});return true}
+function place(){spread();corner();if(towns())return;const M=[...document.querySelectorAll('#map .mk')].filter(e=>e.querySelector('span')),b=$('#map').getBoundingClientRect(),dots=[...document.querySelectorAll('#map .mk i,.rose svg,#map .leaflet-control-zoom-in,.mb .loc,.mb button,.pill:not([hidden])')].map(e=>[e.parentNode,e.getBoundingClientRect()]),done=[];
  const hit=(p,q)=>!(p.right<=q.left+1||q.right<=p.left+1||p.bottom<=q.top+1||q.bottom<=p.top+1);
  const pr=e=>/dim/.test(e.className)?0:/from|to|sel/.test(e.className)?3:/was/.test(e.className)?1:2;M.sort((x,y)=>pr(y)-pr(x));
  for(const e of M){let best=null,min=1e9;for(const c of ['','l','dn','u']){e.classList.remove('l','dn','u','no');if(c)e.classList.add(c);const q=e.querySelector('span').getBoundingClientRect();let n=done.filter(p=>hit(p,q)).length*3+dots.filter(([o,p])=>o!==e&&hit(p,q)).length*2;if(q.left<b.left+2||q.right>b.right-2)n+=4;if(q.top<b.top||q.bottom>b.bottom-20)n+=4;if(n<min){min=n;best=c}if(!n)break}
@@ -317,7 +328,7 @@ function drawStep(hold){
  curPts=pts;setRing(false);moveTo(pts)}
 const TOWNS=[['muc','慕尼黑機場','1/18、28',1,''],['marien','慕尼黑','1/18、27',1,'l'],['neusch','新天鵝堡','1/19',2,'l'],['christina','Seefeld 滑雪','1/20–22',3,'l'],['ihbf','因斯布魯克','1/23',6,''],['hsalz','薩爾斯堡','1/23–25',6,'u'],['kboat','國王湖','1/24',7,'l'],['heritage','哈修塔特','1/26',9,'dn']];
 function overview(){layer.clearLayers();cur=[];const pts=[];D.forEach(d=>d.st.forEach(s=>(s.L||[]).forEach(l=>{if(['rail','car'].includes(l.k)&&l.m>15000){line(l.g,LC[l.k],true);pts.push(...l.g)}})));
- TOWNS.forEach(([k,t,ds,dn,side],i)=>mk(ll(k),'town to '+side,i+1,innerWidth<861?t:`${t} ${ds}`,()=>{day=dn;step=0;view='day';render()}));
+ TOWNS.forEach(([k,t,ds,dn,side],i)=>mk(ll(k),'town to '+side,i+1,innerWidth<861?t.replace(' 滑雪',''):`${t} ${ds}`,()=>{day=dn;step=0;view='day';render()}));
  [[48.62,11.2,'德國'],[47.0,12.6,'奧地利']].forEach(([y,x,t])=>L.marker([y,x],{interactive:false,icon:L.divIcon({className:'ctry',html:t,iconSize:[80,24]})}).addTo(layer));
  was=focus=null;allPts=pts;fly(pts);if(!map._flyToFrame){drawArrows();place()}hud()}
 
