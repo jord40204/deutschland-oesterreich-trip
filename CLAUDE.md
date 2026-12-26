@@ -8,6 +8,7 @@
 - `source/page_v3.html`：網頁骨架和地圖程式。`restyle.py` 會把 `extra.css`（手帳風）和 `extra.js`（行前須知、求助、行李、換錢）加進去；取代文字找不到時會直接報錯。
 - 地圖底圖：`sheets.py` 定義範圍和縮放層，`osm2.py` 抓 OpenStreetMap 資料，`render2.py` 畫圖到 `base/`。改範圍才需要重跑，資料約 250 MB，不進版本庫。
 - `ph/` 小照片、`big/` 大照片。`python single.py single.html` 可做成單一檔案。
+- 離線版：`mkpage.py` 產生 `files.json`（檔名、指紋、大小），`source/extra.js` 最後一段把檔案存進手機，`sw.js` 沒網路時拿出來。一定要用 build.sh 重做，只換檔案不更新 `files.json` 會讓離線版存不完。私人網頁版和單一檔沒有這個功能。
 
 ## 使用者的偏好
 - 路線連結用 Google 地圖；要手寫、螢光筆、蠟筆插畫風，但時間、價格、電話要清楚好讀。

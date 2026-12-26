@@ -9,6 +9,7 @@ js=re.sub(r'//# sourceMappingURL.*','',js)
 def one(p,n):
     global h
     m=re.findall(p,h);assert len(m)==1,(p,len(m));h=re.sub(p,lambda _:n,h)
+one(r'\n<link rel="manifest".*','')
 one(r'<link[^>]*leaflet\.min\.css[^>]*>','<style>'+css+'</style>')
 h=h.replace('url(base/hand.woff2)','url(data:font/woff2;base64,'+base64.b64encode(open(S+'/base/hand.woff2','rb').read()).decode()+')');assert 'data:font/woff2' in h
 d={}

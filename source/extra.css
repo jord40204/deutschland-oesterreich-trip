@@ -88,3 +88,7 @@ header{position:fixed;left:0;right:0;bottom:0;z-index:1200;display:flex;align-it
 .nav{display:none;position:absolute;left:8px;bottom:calc(100% + 10px);flex-direction:column;flex-wrap:nowrap;gap:0;width:190px;padding:8px;background:var(--card);border:2px solid var(--ink);border-radius:var(--w1);box-shadow:0 6px 24px #0005}.nav.open{display:flex}
 .nav button{display:flex;align-items:center;gap:12px;min-height:50px;padding:0 12px;font-size:18px;text-align:left}.nav svg.i{width:24px;height:24px}
 .list{padding-bottom:34vh}}
+.offt{position:fixed;left:50%;translate:-50% 0;bottom:calc(92px + env(safe-area-inset-bottom));z-index:1100;display:flex;align-items:center;gap:8px;max-width:calc(100vw - 24px);width:max-content;padding:6px 8px 6px 16px;background:var(--card);border:2px solid var(--ink);border-radius:var(--w1);box-shadow:0 4px 16px #0004;font-size:16px;line-height:1.4}
+.offt button{border:0;background:none;min-width:44px;min-height:44px;flex:none}.offt [data-offgo]{background:var(--y);color:#2b2a3a;border:1.6px solid var(--ink);border-radius:var(--w2);padding:0 12px;font-weight:700}
+@media(min-width:861px){.offt{bottom:24px}}
+.offs ul{margin:8px 0 0;padding-left:1.3em}[data-offgo][hidden]{display:none}
