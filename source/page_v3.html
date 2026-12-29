@@ -167,11 +167,12 @@ const DISH=[[/schnitzel/i,'f_schnitzel'],[/haxe|stelze/i,'f_haxe'],[/schweine?n?
 const dishPic=d=>(DISH.find(([r])=>r.test(d))||[])[1];
 const nm=k=>P[k]?.z||({ismaning:'Ismaning 站（換車）',krip2:'中間站（換第二段纜車）',resid:'主教宮廣場',attn:'換車站 Attnang-Puchheim'})[k]||k;
 const ll=k=>P[k]?.ll||G[k];
-const KEY='trip27';let S={o:{},v:'A',t19:'bay',ck:{}};
+const KEY='trip27';let S={o:{},t19:'bay',ck:{}};
 try{S={...S,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch{}
-let saveOk=1;const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S));saveOk=1}catch{saveOk=0}};if(!S.m22){S.v='A';S.m22=1;save()}
+let saveOk=1;const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S));saveOk=1}catch{saveOk=0}};if(!S.vd){S.vd=S.m22&&S.v==='B'?{'1/22':'B'}:{};delete S.v;save()}
+const vOf=d=>S.vd[d.d]==='B'?'B':'A';
 let day=1,step=0,map=null,layer=null,arrows=null,cur=[],filt='全部',city='全部';
-const steps=d=>d.st.filter(s=>!s.v||s.v===S.v);
+const steps=d=>d.st.filter(s=>!s.v||s.v===vOf(d));
 const pickOf=s=>s.opts.includes(S.o[s.slot])?S.o[s.slot]:s.opts[0];
 const legs=(d,i)=>{const a=steps(d),s=a[i];if(s.m==='eat')return s.O?.[pickOf(s)]||[];let L=s.L||[];const p=a[i-1];if(p?.m==='eat'&&p.N?.[pickOf(p)]&&L.length)L=[p.N[pickOf(p)],...L.slice(1)];return L};
 const gm=(a,b,k)=>{const q=x=>{const p=P[x];return p?encodeURIComponent(x==='garching'?'Garching-Forschungszentrum':p.d.split(' / ')[0].replace(/（.*/,'').replace(/ ?一帶/,'')+', '+p.c.replace('新天鵝堡','Schwangau').replace('國王湖','Königssee').replace('慕尼黑','München').replace('因斯布魯克','Innsbruck').replace('薩爾斯堡','Salzburg').replace('哈修塔特','Hallstatt').replace('聖吉爾根','')):ll(x).join(',')};
@@ -346,7 +347,7 @@ function listHtml(){const d=D[day],a=steps(d),km=walkKm(d);
  let h=`<div class="dh"><h2>${d.d}（${d.w}）${d.h}</h2><div class="chips">${chip('f'+d.pace[0],FE[d.pace[0]][0],['','這天很鬆','這天剛好','這天很趕'][d.pace[0]])}${km>.3?chip('','walk',`走路約 ${km.toFixed(1)} 公里`):''}${chip('','bed',d.stay)}</div><p>${d.pace[1]}</p></div>`;
  if(d.tk)h+=`<div class="box"><b>今天的車票</b><p>${d.tk[0]}，<span class="pr">${eu(d.tk[1])}</span>。${d.tk[3]}</p></div>`;
  if(d.swap)h+=`<div class="box"><b>今天的車票，二選一</b><p>兩種都能搭火車、公車和地鐵。新的 MVV 票 2027/1/1 起包含 Füssen，早上地鐵也不用另外買票。</p><div class="row" style="margin-top:8px"><button class="pick" data-t19="bay" aria-pressed="${S.t19==='bay'}">邦票＋早上地鐵 €64.20</button><button class="pick" data-t19="mvv" aria-pressed="${S.t19==='mvv'}">MVV 團體票 M-13 €43.90</button></div></div>`;
- if(d.vari)h+=`<div class="box"><b>${d.vari.t}</b><p>${d.vari.p}</p><div class="row" style="margin-top:8px"><button class="pick" data-v="A" aria-pressed="${S.v==='A'}">${d.vari.A}</button><button class="pick" data-v="B" aria-pressed="${S.v==='B'}">${d.vari.B}</button></div></div>`;
+ if(d.vari)h+=`<div class="box"><b>${d.vari.t}</b><p>${d.vari.p}</p><div class="row" style="margin-top:8px"><button class="pick" data-v="A" aria-pressed="${vOf(d)==='A'}">${d.vari.A}</button><button class="pick" data-v="B" aria-pressed="${vOf(d)==='B'}">${d.vari.B}</button></div></div>`;
  h+=`<ol class="st">${a.map((s,i)=>`<li class="s ${i===step?'on':''}" id="s${i}"><button class="sh" data-go="${i}" aria-expanded="${i===step}"><span class="no">${i+1}</span><time>${s.a}<i>${s.b}</i></time><span><b>${ic(s.m)} ${E(s.t)}${s.opts?`：${E(P[pickOf(s)].z)}`:''}</b><span class="chips" style="margin:4px 0 0">${chip(s.s,...CE[s.s])}${s.ti?chip('f'+s.ti[0],...FE[s.ti[0]]):''}</span></span></button>${i===step?`<div class="sb">${stepBody(d,i)}</div>`:''}</li>`).join('')}</ol>`;
  if(d.ifs.length)h+=`<div class="box"><b>如果出狀況</b>${d.ifs.map(([x,y])=>`<p><strong>${E(x)}：</strong>${E(y)}</p>`).join('')}</div>`;
  return h}
@@ -361,7 +362,7 @@ function render(scroll){
 function go(i,stay){step=Math.max(0,Math.min(steps(D[day]).length-1,i));render(!(stay&&MQ.matches&&!$('.mi').classList.contains('sm')))}
 /* 地點大圖卡 */
 const dlg=$('#card'),imgB=(k,t)=>`<button class="im" data-zoom="1" aria-label="放大或縮小照片"><img src="big/${k}.webp" alt="${E(t)}" onerror="this.onerror=null;this.src='ph/${k}.webp'"></button>`,shut='<div class="hd"><button class="x" data-x="1">關閉</button></div>';
-const PN={residenz:'這是皇宮裡面的樣子。這趟只看外牆，不進去。',billa:'同品牌的其他分店，認黃色招牌就對了。',mpreis:'同品牌的其他分店，認紅色招牌就對了。',eurospar:'同品牌的其他分店，認招牌就對了。',rewe:'同品牌的其他分店，認紅色招牌就對了。',ross:'夏天拍的，你們去的時候會是雪地。',ticket:'山腳小鎮的樣子，售票中心就在這條路上。',kbus:'下車後走到湖邊會經過的街，夏天拍的。',krip:'從山腳往上看纜車，不是車站建築本身。',mirabell:'夏天拍的，冬天沒有花。'};
+const PN={residenz:'這是皇宮裡面的樣子。這趟只看外牆，不進去。',billa:'同品牌的其他分店，認黃色招牌就對了。',mpreis:'同品牌的其他分店，認紅色招牌就對了。',eurospar:'同品牌的其他分店，認招牌就對了。',rewe:'同品牌的其他分店，認紅色招牌就對了。',ross:'夏天拍的，你們去的時候會是雪地。',ticket:'山腳小鎮的樣子，售票中心就在這條路上。',kbus:'下車後走到湖邊會經過的街，夏天拍的。',mirabell:'夏天拍的，冬天沒有花。'};
 function show(h){dlg.className='';dlg.innerHTML=h;if(!dlg.open)dlg.showModal();dlg.scrollTop=0}
 function openCard(k,at){const p=P[k];if(!p)return;const inDay=view==='day'&&map,s=inDay?steps(D[day])[step]:null,opt=s?.opts?.includes(k),on=opt&&pickOf(s)===k,f=inDay?(focus&&focus.k!==k?focus:was&&was.k!==k?was:null):null;let rel='';
  if(f&&ll(k)){const m=LL(f.p).distanceTo(LL(ll(k)));if(m>25)rel=`在「${E(f.n)}」的${dirOf(f.p,ll(k))}邊，直線約 ${dist(m)}`}
@@ -372,7 +373,7 @@ dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
 dlg.addEventListener('cancel',e=>{if(dlg.classList.contains('z')){e.preventDefault();dlg.className=''}});
 function choose(slot,k){S.o[slot]=k;save();render();saved()}
 function allHtml(){return `<h2>13 天怎麼移動</h2><p>從慕尼黑出發，往南到雪山，再往東到薩爾斯堡和湖區，最後往西北回慕尼黑。點地圖上的數字或下面的日期，就會進到那一天。</p><ol class="st">${D.map((d,i)=>`<li class="s"><button class="sh" data-day="${i}"><span class="no">${ic(i===4||i===5?'ski':d.area?'pin':'fly')}</span><time>${d.d}<i>週${d.w}</i></time><span><b>${E(d.c)}：${E(d.h)}</b><span class="chips" style="margin:4px 0 0">${chip('f'+d.pace[0],FE[d.pace[0]][0],['','鬆','剛好','很趕'][d.pace[0]])}${chip('','bed',d.stay)}</span></span></button></li>`).join('')}</ol>`}
-const where=k=>{for(let i=0;i<D.length;i++){const v=S.v;for(const w of ['A','B']){S.v=w;const a=steps(D[i]),j=a.findIndex(s=>s.opts?.includes(k)||s.pl?.includes(k)||s.L?.some(l=>l.a===k||l.b===k));S.v=v;if(j>=0)return[i,j,w]}}return null};
+const where=k=>{for(let i=0;i<D.length;i++){const n=D[i].d,v=S.vd[n];for(const w of ['A','B']){S.vd[n]=w;const a=steps(D[i]),j=a.findIndex(s=>s.opts?.includes(k)||s.pl?.includes(k)||s.L?.some(l=>l.a===k||l.b===k));S.vd[n]=v;if(j>=0)return[i,j,w]}}return null};
 function placesHtml(){const cs=['全部',...new Set(Object.values(P).filter(p=>!p.hid).map(p=>p.c))],ts=['全部','景點','美食','購物','滑雪','交通','住宿'];
  const L=Object.entries(P).filter(([k,p])=>!p.hid&&(city==='全部'||p.c===city)&&(filt==='全部'||p.t===filt));
  return `<h2>所有景點、餐廳、商店</h2><p>你們文件上的地點都在這裡，再加上路上會用到的車站和飯店。沒排進行程的也留著，寫了原因。</p><div class="fl" role="group" aria-label="城市">${cs.map(c=>`<button class="pick" data-city="${c}" aria-pressed="${city===c}">${c}</button>`).join('')}</div><div class="fl" role="group" aria-label="類型">${ts.map(c=>`<button class="pick" data-filt="${c}" aria-pressed="${filt===c}">${c}</button>`).join('')}</div><p style="margin-top:12px">共 ${L.length} 個</p><div class="grid">${L.map(([k,p])=>{const w=where(k);return `<div class="pl">${placeHtml(k,1,'',1)}<div class="chips" style="margin:0">${chip(/已排入|必到/.test(p.st)?'b':/天氣/.test(p.st)?'w':/未確認|吃不到|買不到|可能沒開|不進去/.test(p.st)?'f3':'e',/已排入|必到/.test(p.st)?'ok':/未確認|吃不到|買不到|可能沒開|不進去/.test(p.st)?'warn':/天氣/.test(p.st)?'snow':'info',E(p.st))}${w?chip('','cal',D[w[0]].d):''}</div>${p.eat?`<details><summary>${p.t==='購物'?'買什麼':'吃什麼'}、多少錢</summary>${dishes(p)}</details>`:''}<div class="row">${w&&p.ll?`<button class="pick" data-jump="${w.join('|')}">看路線</button>`:''}${p.ll||k==='tera'?link(gm(k),'Google 地圖'):''}</div></div>`}).join('')}</div>`}
@@ -395,8 +396,8 @@ function helpHtml(){return `<h2>這張地圖怎麼看</h2><div class="key"><span
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const t=b.dataset;
  if(t.x)return dlg.classList.contains('z')?void(dlg.className=''):dlg.close();if(t.zoom)return void dlg.classList.toggle('z');if(t.card)return openCard(t.card);if(t.pic)return openPic(t.pic);if(t.choose){dlg.close();return choose(...t.choose.split('|'))}if(t.goto){dlg.close();return go(+t.goto)}if(t.big){return scrollTo({top:$('header').offsetHeight,behavior:still()?'auto':'smooth'})}if(t.ring)return ringView();if(t.both)return fly([...curPts,was.p]);
  if(t.view){view=t.view;scrollTo(0,0);render()}else if(t.day){view='day';day=+t.day;step=0;scrollTo(0,0);render()}else if(t.go){go(+t.go,b.closest('.mapbox'))}else if(t.pick){choose(...t.pick.split('|'))}
- else if(t.v){S.v=t.v;save();step=Math.min(step,steps(D[day]).length-1);render();saved()}else if(t.t19){S.t19=t.t19;save();render();saved()}
- else if(t.city){city=t.city;render()}else if(t.filt){filt=t.filt;render()}else if(t.jump){const[i,j,w]=t.jump.split('|');view='day';day=+i;if(D[day].vari)S.v=w;step=+j;render(true)}});
+ else if(t.v){S.vd[D[day].d]=t.v;save();step=Math.min(step,steps(D[day]).length-1);render();saved()}else if(t.t19){S.t19=t.t19;save();render();saved()}
+ else if(t.city){city=t.city;render()}else if(t.filt){filt=t.filt;render()}else if(t.jump){const[i,j,w]=t.jump.split('|');view='day';day=+i;if(D[day].vari)S.vd[D[day].d]=w;step=+j;render(true)}});
 document.addEventListener('change',e=>{const k=e.target.dataset?.ck;if(k!=null){S.ck[k]=e.target.checked;save()}});
 function fromHash(){const h=location.hash.slice(1);if(h.startsWith('s=')){inbox=readCode(h);view='picks';return}if(h.startsWith('day-')){const i=D.findIndex(d=>'day-'+d.d.replace('/','-')===h);if(i>=0){view='day';day=i;step=0;return}}view=NAV.some(n=>n[0]===h)?h:'all'}
 addEventListener('hashchange',()=>{fromHash();render()});
