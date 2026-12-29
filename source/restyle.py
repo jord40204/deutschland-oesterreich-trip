@@ -27,7 +27,7 @@ r("ck:{}};","ck:{},me:{}};")
 # 照片加 Google 地圖
 r('''const pho=(k,alt,at)=>`<button''','''const pho=(k,alt,at,u)=>`<div class="phw">${u?`<a class="ml" href="${u}" target="_blank" rel="noopener" aria-label="在 Google 地圖打開${E(alt)}">${ic('pin')}Google 地圖</a>`:''}<button''')
 r('<span>點我放大</span></em></button>`;','<span>點我放大</span></em></button></div>`;')
-r('pho(k,p.z,`data-card="${k}"`)','pho(k,p.z,`data-card="${k}"`,p.ll||k===\'tera\'?gm(k):\'\')')
+r('pho(pk(k),p.z,`data-card="${k}"`)','pho(pk(k),p.z,`data-card="${k}"`,p.ll||k===\'tera\'?gm(k):\'\')')
 r('''<div class="tx"><div><h2 ${pics''','''<div class="tx">${p.ll||k==='tera'?`<a class="gmb" href="${gm(k)}" target="_blank" rel="noopener">${ic('pin')}用 Google 地圖打開這裡</a>`:''}<div><h2 ${pics''')
 r("${p.ll||k==='tera'?link(gm(k),'在 Google 地圖看照片和評論'):''}",'')
 r('按下面的連結可以看','按上面的按鈕可以看')
