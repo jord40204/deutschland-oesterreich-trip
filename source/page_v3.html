@@ -172,8 +172,9 @@ const DISH=[[/schnitzel/i,'f_schnitzel'],[/haxe|stelze/i,'f_haxe'],[/schweine?n?
 const dishPic=d=>(DISH.find(([r])=>r.test(d))||[])[1];
 const nm=k=>P[k]?.z||({ismaning:'Ismaning 站（換車）',krip2:'中間站（換第二段纜車）',resid:'主教宮廣場',attn:'換車站 Attnang-Puchheim'})[k]||k;
 const ll=k=>P[k]?.ll||G[k];
-const KEY='trip27';let S={o:{},t19:'bay',ck:{}};
+const KEY='trip27';let S={o:{},t19:'mvv',ck:{}};
 try{S={...S,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch{}
+if(!S.m13){S.t19='mvv';S.m13=1}
 let saveOk=1;const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S));saveOk=1}catch{saveOk=0}};if(!S.vd){S.vd=S.m22&&S.v==='B'?{'1/22':'B'}:{};delete S.v;save()}
 const vOf=d=>S.vd[d.d]==='B'?'B':'A';
 let day=1,step=0,map=null,layer=null,arrows=null,cur=[],filt='全部',city='全部';
@@ -351,7 +352,7 @@ function nowBar(){const d=D[day],a=steps(d),s=a[step],Ls=legs(d,step),l=Ls[0];le
 function listHtml(){const d=D[day],a=steps(d),km=walkKm(d);
  let h=`<div class="dh"><h2>${d.d}（${d.w}）${d.h}</h2><div class="chips">${pace(d.pace[0])}${km>.3?chip('','walk',`走路約 ${km.toFixed(1)} 公里`):''}${chip('','bed',d.stay)}</div></div>`;
  if(d.tk)h+=`<div class="box"><b>今天的車票</b><p>${d.tk[0]}，<span class="pr">${eu(d.tk[1])}</span>。${d.tk[3]}</p></div>`;
- if(d.swap)h+=`<div class="box"><b>今天的車票，二選一</b><p><strong>建議 M-13，兩個人省 €20.30。</strong>2027/1/1 起它包含到 Füssen 的火車和城堡公車，早上地鐵也不用另外買。邦票平日 09:00 後才能用。</p><div class="row" style="margin-top:8px"><button class="pick" data-t19="bay" aria-pressed="${S.t19==='bay'}">邦票＋早上地鐵 €64.20</button><button class="pick" data-t19="mvv" aria-pressed="${S.t19==='mvv'}">MVV 團體票 M-13 €43.90（建議）</button></div></div>`;
+ if(d.swap)h+=`<div class="box"><b>今天的車票，二選一</b><p><strong>用 M-13，兩個人省 €20.30。</strong>2027/1/1 起它包含到 Füssen 的火車和城堡公車，早上地鐵也不用另外買。邦票平日 09:00 後才能用。</p><div class="row" style="margin-top:8px"><button class="pick" data-t19="bay" aria-pressed="${S.t19==='bay'}">邦票＋早上地鐵 €64.20</button><button class="pick" data-t19="mvv" aria-pressed="${S.t19==='mvv'}">MVV 團體票 M-13 €43.90（建議）</button></div></div>`;
  if(d.vari)h+=`<div class="box"><b>${d.vari.t}</b><p>${d.vari.p}</p><div class="row" style="margin-top:8px"><button class="pick" data-v="A" aria-pressed="${vOf(d)==='A'}">${d.vari.A}</button><button class="pick" data-v="B" aria-pressed="${vOf(d)==='B'}">${d.vari.B}</button></div></div>`;
  h+=`<ol class="st">${a.map((s,i)=>`<li class="s ${i===step?'on':''}" id="s${i}"><button class="sh" data-go="${i}" aria-expanded="${i===step}"><span class="no">${i+1}</span><time>${s.a}<i>${s.b}</i></time><span><b>${ic(s.m)} ${E(s.t)}${s.opts?`：${E(P[pickOf(s)].z)}`:''}</b><span class="chips" style="margin:4px 0 0">${chip(s.s,...CE[s.s])}${s.ti?chip('f'+s.ti[0],...FE[s.ti[0]]):''}</span></span></button>${i===step?`<div class="sb">${stepBody(d,i)}</div>`:''}</li>`).join('')}</ol>`;
  if(d.ifs.length)h+=`<div class="box"><b>如果出狀況</b>${d.ifs.map(([x,y])=>`<p><strong>${E(x)}：</strong>${E(y)}</p>`).join('')}</div>`;
