@@ -32,8 +32,8 @@ r('''<div class="tx"><div><h2 ${pics''','''<div class="tx">${p.ll||k==='tera'?`<
 r("${p.ll||k==='tera'?link(gm(k),'在 Google 地圖看照片和評論'):''}",'')
 r('按下面的連結可以看','按上面的按鈕可以看')
 # 選單
-r("['places','所有景點餐廳','list'],['cost','費用','euro'],['todo','要訂的事','cal'],['help','怎麼看','help']","['prep','行前須知','info'],['sos','緊急求助','warn'],['todo','清單','cal'],['cost','費用換錢','euro'],['places','景點餐廳','list'],['help','怎麼看','help']")
-r('({places:placesHtml,','({prep:prepHtml,sos:sosHtml,places:placesHtml,')
+r("['places','所有景點餐廳','list'],['cost','費用','euro'],['todo','要訂的事','cal'],['help','怎麼看','help']","['prep','行前須知','info'],['sos','緊急求助','warn'],['todo','清單','cal'],['cost','費用換錢','euro'],['picks','我們的選擇','ok'],['places','景點餐廳','list'],['help','怎麼看','help']")
+r('({places:placesHtml,','({prep:prepHtml,sos:sosHtml,picks:picksHtml,places:placesHtml,')
 r('return `<h2>還沒訂、還沒確認的事</h2><p>做完就打勾，這台裝置會記住。</p>','return `<section class="nt n0" style="margin-top:0"><h2>${doo(\'pass\')}<span class="hl">還沒訂、還沒確認的事</span></h2><p>做完就打勾，這台裝置會記住。</p>')
 i=h.index(' <section><h2>要帶的東西</h2>');j=h.index('</section>`}',i);h=h[:i]+'</section>${packHtml()}`}'+h[j+len('</section>`}'):]
 r("if(t.x)return dlg","if(t.to)return document.getElementById('p-'+t.to).scrollIntoView({behavior:still()?'auto':'smooth'});if(t.x)return dlg")
@@ -41,7 +41,7 @@ r("S.ck[k]=e.target.checked;save()}","S.ck[k]=e.target.checked;save();const n=$(
 # 費用
 a=h.index(' return `<h2>兩個人要準備多少錢</h2>');b=h.index(' ${Object.entries(g).map(([k,t])=>`<section>',a)
 h=h[:a]+''' const food=sum(x=>x.g==='吃'),tip=Math.round(food*.07/5)*5,X=[['餐廳小費','約 7%',tip],['廁所、小攤、零食','估計',30],['Seefeld 住宿稅','每人每晚 €5，3 晚。先問飯店有沒有含',30],['預備金','錯過車改搭計程車、天氣改行程',150]],xs=X.reduce((a,x)=>a+x[2],0),T=all+xs,B=[...Object.entries(g).map(([k,t])=>[t,sum(x=>x.g===k)]),['小費、雜支',tip+60],['預備金',150]],mx1=Math.max(...B.map(x=>x[1])),BC=['var(--u)','var(--p)','var(--y)','var(--g)','var(--o)','var(--line)'];
- return `<section class="nt n0" style="margin-top:0"><h2>${doo('gift')}<span class="hl">兩個人總共要花多少</span></h2><p>餐廳和天氣選項一改，這裡會跟著變。不含機票、住宿、已買的雪票和雪具。台幣用 1 歐元 37 元粗算。</p><div class="big3"><div><span>合計</span><b>${eu(Math.round(T))}</b><span>${nt(T)}</span></div><div><span>已經付了</span><b>${eu(pd)}</b><span>三段火車</span></div><div><span>還要準備</span><b>${eu(Math.round(T-pd))}</b><span>${nt(T-pd)}</span></div></div><div class="bars">${B.map(([t,v],i)=>`<div class="ba2"><span>${t}</span><i style="width:${v/mx1*100}%;--bc:${BC[i]}"></i><b>${eu(Math.round(v))}</b></div>`).join('')}</div></section>${moneyHtml(r)}
+ return `<section class="nt n0" style="margin-top:0"><h2>${doo('gift')}<span class="hl">兩個人總共要花多少</span></h2><p>餐廳和天氣選項一改，這裡會跟著變。不含機票、住宿、已買的雪票和雪具。台幣用 1 歐元 37 元粗算。</p><div class="big3"><div><span>合計</span><b>${eu(Math.round(T))}</b><span>${nt(T)}</span></div><div><span>已經付了</span><b>${eu(pd)}</b><span>四段火車</span></div><div><span>還要準備</span><b>${eu(Math.round(T-pd))}</b><span>${nt(T-pd)}</span></div></div><div class="bars">${B.map(([t,v],i)=>`<div class="ba2"><span>${t}</span><i style="width:${v/mx1*100}%;--bc:${BC[i]}"></i><b>${eu(Math.round(v))}</b></div>`).join('')}</div></section>${moneyHtml(r)}
 '''+h[b:]
 r(" <section><h2>伴手禮買什麼、在哪買</h2>",''' <section><h2>小費、雜支、預備金　<span class="pr">${eu(xs)}</span></h2><div class="tw"><table><tbody>${X.map(x=>`<tr><td><b>${x[0]}</b><br><span class="de">${x[1]}</span></td><td class="n">${eu(x[2])}</td></tr>`).join('')}</tbody></table></div></section>
  <section class="nt n1"><h2>${doo('gift')}<span class="hl">伴手禮買什麼、在哪買</span></h2>${tb(['什麼','哪裡買','哪天'],[['莫札特巧克力（藍銀包裝是元祖）','薩爾斯堡 Fürst','1/25'],['便宜磁鐵、小東西','薩爾斯堡大學廣場市集','1/25，週日不擺'],['岩鹽、小木屋模型','哈修塔特紀念品店','1/26'],['Manner 威化餅、奧地利超市零食','Seefeld BILLA、薩爾斯堡車站 SPAR','1/20–1/25'],['Milka、HARIBO、茶包、護手霜','慕尼黑 REWE、dm，==最便宜，最後一天補==','1/27'],['++不要買++：香腸、火腿、肉醬','帶回台灣會被罰','']])}<p><button class="pick" data-view="prep">看退稅和海關規定</button></p>''')
