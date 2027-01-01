@@ -75,8 +75,8 @@ const INSQ=`你好，我們兩個人 2027/1/17 到 1/30 去德國和奧地利，
 5. 在德國、奧地利住院，可以直接幫我們付錢給醫院嗎？
 6. 有沒有申根用的英文投保證明？幾天拿得到？`;
 document.addEventListener('click',async e=>{const b=e.target.closest('[data-insq]');if(!b)return;const k=await copyT(INSQ);b.textContent=k?'複製好了':'請長按上面的文字複製'});
-/* ── 搭車教學：go=[車號,車頭寫的字,在哪上車,在哪下車,提醒] ── */
-const goHtml=a=>`<div class="gos">${a.map((g,i)=>`<div class="go"><div class="sgn"><b>${E(g[0])}</b><span>${E(g[1])}</span></div><dl><dt>上車</dt><dd>${E(g[2])}</dd><dt>下車</dt><dd>${E(g[3])}</dd></dl>${g[4]?`<p>${E(g[4])}</p>`:''}</div>${i<a.length-1?'<p class="chg">換車</p>':''}`).join('')}<button class="pick" data-prep="how">不會搭？看圖解</button></div>`;
+/* ── 搭車教學：go=[車號,車頭寫的字,在哪上車,在哪下車,提醒,幾點開] ── */
+const goHtml=a=>`<div class="gos">${a.map((g,i)=>`<div class="go"><div class="sgn"><b>${E(g[0])}</b><span>${E(g[1])}</span></div><dl>${g[5]?`<dt>幾點開</dt><dd><b>${g[5]}</b></dd>`:''}<dt>上車</dt><dd>${E(g[2])}</dd><dt>下車</dt><dd>${E(g[3])}</dd></dl>${g[4]?`<p>${E(g[4])}</p>`:''}</div>${i<a.length-1?'<p class="chg">換車</p>':''}`).join('')}<button class="pick" data-prep="how">不會搭？看圖解</button></div>`;
 const num=n=>`<i class="nm">${n}</i>`;
 const ol=a=>`<ol class="stp">${a.map(x=>`<li>${H(x)}</li>`).join('')}</ol>`;
 const PIC={
