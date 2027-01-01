@@ -114,3 +114,11 @@ button.gl{appearance:none;border:0;background:none;padding:0;min-height:44px;fon
 .tw+h3,.nt ol+h3,.nt p+h3{margin-top:28px}
 
 .insq{white-space:pre-wrap;font:inherit;margin:8px 0;padding:12px 14px;border:2px dashed currentColor;border-radius:12px;overflow-wrap:anywhere}
+
+/* 附近的亞洲餐、泡麵、超市 */
+.nb i,.nbx i.na,.nbx i.nn,.nbx i.ns{font-style:normal;display:inline-grid;place-items:center;width:26px;height:26px;border-radius:8px 5px 9px 5px;border:1.6px solid #2b2a3a;font-size:14px;font-weight:700;color:#1d1c29;flex:none}
+.nb.na i,.nbx i.na{background:#ffc9a8}.nb.nn i,.nbx i.nn{background:#ffe94d}.nb.ns i,.nbx i.ns{background:#bfe6ff}
+.nb0 .nb{display:none}.nb:hover,.nb:focus-visible{z-index:9999!important}.nb:focus-visible i{outline:3px solid #c90f6e}
+.mb [data-nb][aria-pressed=false]{opacity:.75;text-decoration:line-through}.sm [data-nb]{display:none!important}
+.nbk i{margin:0 3px 0 0;vertical-align:middle}.nbx ul{list-style:none;margin:0;padding:0}.nbx li{display:flex;gap:10px;align-items:flex-start;padding:6px 0;border-top:1px dashed #0003}.nbx li>i{margin-top:9px}.nbx li .de{display:block}.nbx .off{color:#a3152c}.nbx summary{min-height:44px;display:flex;align-items:center;font-weight:700;cursor:pointer}
+@media(max-width:860px){.mb{flex-direction:row;gap:6px}.mb button{font-size:13.5px;padding:0 10px}}
