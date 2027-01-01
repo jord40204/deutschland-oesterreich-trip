@@ -213,7 +213,7 @@ function optHtml(s,k,tag){const p=P[k],on=pickOf(s)===k,L=s.O?.[k]||[],bad=s.bad
  <div class="row"><button class="pick" data-pick="${s.slot}|${k}" aria-pressed="${on}">${on?'已選這家':'選這家'}</button></div>
  ${p.eat?`<details ${on?'open':''}><summary>吃什麼、多少錢</summary>${dishes(p)}</details>`:''}${link(gm(k),'在 Google 地圖看店家')}</div>`}
 function stepBody(d,i){const s=steps(d)[i],L=legs(d,i),T=tagsOf(d,i);let h='';
- if(s.x)h+=`<p>${E(s.x)}</p>`;
+ if(s.x)h+=`<p>${E(s.x)}</p>`;if(s.go)h+=goHtml(s.go);
  if(s.ti)h+=`<p class="tpl">${pace(s.ti[0])}<span>${E(s.ti[1])}</span></p>`;
  if(s.need){const w=L.reduce((a,l)=>a+(l.win||0),0),r=s.avail-w;h+=`<p>這段排了 ${s.avail} 分鐘，雪天走路約需 ${w} 分，${r>3?`剩 ${r} 分可以停下來看、拍照。`:'走路時間會用滿，路上先不停。'}</p>`}
  if(s.warn)h+=`<p class="warn">${ic('warn')}<span>${E(s.warn)}</span></p>`;
